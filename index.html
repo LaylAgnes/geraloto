@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>Gerador de Apostas - Loterias Caixa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Gerador Completo de Apostas — Loterias CAIXA</h1>
+
+    <div class="controls">
+      <div class="col">
+        <label for="tipo-loteria">Escolha a loteria</label>
+        <select id="tipo-loteria">
+          <option value="megasena">Mega-Sena</option>
+          <option value="quina">Quina</option>
+          <option value="lotofacil">Lotofácil</option>
+          <option value="milionaria">+Milionária</option>
+          <option value="duplasena">Dupla Sena</option>
+          <option value="lotomania">Lotomania</option>
+          <option value="timemania">Timemania</option>
+          <option value="diadesorte">Dia de Sorte</option>
+          <option value="supersete">Super Sete</option>
+          <option value="loteca">Loteca</option>
+        </select>
+      </div>
+
+      <div class="col">
+        <label for="quantidade-numeros-simples">Quantidade de números (simples)</label>
+        <input id="quantidade-numeros-simples" type="number" min="1">
+      </div>
+
+      <div class="col" id="qtd-bolao-wrap">
+        <label for="quantidade-por-jogo">Quantidade de números por jogo (bolão)</label>
+        <input id="quantidade-por-jogo" type="number" min="1">
+        <label for="quantidade-jogos">Quantidade de jogos (bolão)</label>
+        <input id="quantidade-jogos" type="number" min="2" value="2">
+      </div>
+
+      <div class="col" id="timemania-control">
+        <label for="timemania-time">Time do Coração (Timemania)</label>
+        <select id="timemania-time"></select>
+      </div>
+
+      <div class="col" id="diadesorte-control">
+        <label for="diadesorte-mes">Mês da Sorte (Dia de Sorte)</label>
+        <select id="diadesorte-mes">
+          <option value="">Aleatório</option>
+          <option value="Janeiro">Janeiro</option>
+          <option value="Fevereiro">Fevereiro</option>
+          <option value="Março">Março</option>
+          <option value="Abril">Abril</option>
+          <option value="Maio">Maio</option>
+          <option value="Junho">Junho</option>
+          <option value="Julho">Julho</option>
+          <option value="Agosto">Agosto</option>
+          <option value="Setembro">Setembro</option>
+          <option value="Outubro">Outubro</option>
+          <option value="Novembro">Novembro</option>
+          <option value="Dezembro">Dezembro</option>
+        </select>
+      </div>
+
+      <div id="info-fixo" class="info-fixo"></div>
+    </div>
+
+    <!-- BOTÕES EM UM CONTAINER DEDICADO -->
+    <div id="btn-container">
+      <button id="btn-gerar-simples" class="btn btn-prim">Gerar Aposta Simples</button>
+      <button id="btn-gerar-bolao" class="btn btn-sec">Gerar Bolão</button>
+      <button id="btn-alternar-modo-aposta" class="btn btn-alt">Alterar para Bolão</button>
+      <button id="btn-surpresinha" class="btn btn-copy">Surpresinha</button>
+      <button id="btn-copiar" class="btn btn-copy">📋 Copiar resultados</button>
+    </div>
+
+    <div id="numeros-sorteados" aria-live="polite">
+      <p>Escolha a loteria, ajuste opções e clique em "Gerar".</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

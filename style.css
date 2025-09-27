@@ -1,0 +1,311 @@
+/* Variáveis de Cores Baseadas na Identidade CAIXA/Loterias */
+:root {
+    --cor-primaria: #004B8D; /* Azul CAIXA */
+    --cor-secundaria: #FF8200; /* Laranja CAIXA */
+    --cor-fundo: #f4f4f9; /* Fundo claro */
+    --cor-texto: #333;
+    --cor-borda: #ccc;
+    --cor-sucesso: #4CAF50;
+}
+
+/* Base Mobile-First */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.6;
+}
+
+.container {
+    padding: 15px;
+    max-width: 100%;
+}
+
+h1 {
+    color: var(--cor-primaria);
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    text-align: center;
+    border-bottom: 2px solid var(--cor-secundaria);
+    padding-bottom: 10px;
+}
+
+/* Controles e Inputs */
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding: 10px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    background-color: #fff;
+}
+
+.col {
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- ADIÇÃO PARA REORDENAR NO MOBILE --- */
+
+/* 1. Escolha a loteria */
+.controls > .col:nth-child(1) {
+    order: 1; 
+}
+
+/* 2. Quantidade de números (simples) */
+.controls > .col:nth-child(2) {
+    order: 2; 
+}
+
+/* 3. Quantidade por jogo/jogos (bolão) */
+.controls > .col:nth-child(3) {
+    order: 3;
+}
+
+/* 4. Timemania Control */
+.controls > .col:nth-child(4) {
+    order: 4;
+}
+
+/* 5. Dia de Sorte Control */
+.controls > .col:nth-child(5) {
+    order: 5;
+}
+
+/* A div 'info-fixo' que fica fora do '.col' não precisa de order se for a última */
+
+/* --- FIM DA ADIÇÃO --- */
+
+label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: var(--cor-primaria);
+    font-size: 0.9em;
+}
+
+input[type="number"],
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 5px;
+    box-sizing: border-box; /* Garante que padding não aumente o tamanho */
+    font-size: 1em;
+    -webkit-appearance: none; /* Remove estilo nativo em alguns browsers */
+    -moz-appearance: none;
+    appearance: none;
+    background-color: #fff;
+}
+
+input[type="number"]:focus,
+select:focus {
+    border-color: var(--cor-secundaria);
+    box-shadow: 0 0 5px rgba(255, 130, 0, 0.5);
+    outline: none;
+}
+
+/* Botões */
+#btn-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.btn {
+    padding: 12px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.btn-prim {
+    background-color: var(--cor-primaria);
+    color: white;
+}
+
+.btn-sec {
+    background-color: var(--cor-secundaria);
+    color: white;
+}
+
+.btn-alt {
+    background-color: #6c757d; /* Cinza para alternar modo */
+    color: white;
+}
+
+.btn-copy {
+    background-color: var(--cor-sucesso);
+    color: white;
+}
+
+.btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+/* Informações Fixas */
+.info-fixo {
+    padding: 10px;
+    background-color: #e0f7fa;
+    border-left: 5px solid var(--cor-primaria);
+    border-radius: 5px;
+    font-size: 0.9em;
+    margin-top: 10px;
+    color: #00796b;
+    display: none; /* Controlado por JS */
+}
+
+/* Resultados */
+#numeros-sorteados {
+    padding: 15px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    background-color: #fff;
+    min-height: 100px;
+}
+
+#numeros-sorteados h3 {
+    color: var(--cor-secundaria);
+    font-size: 1.2em;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+#numeros-sorteados p {
+    margin: 5px 0;
+}
+
+.jogo-loteria {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #eee;
+}
+
+.jogo-loteria p {
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.numero {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-weight: bold;
+    color: white;
+    background-color: #333;
+    font-size: 0.9em;
+    min-width: 30px; /* Garante tamanho mínimo */
+}
+
+/* Estilos de Cor por Loteria (Exemplos) */
+.megasena { background-color: #209869; } /* Verde Mega-Sena */
+.quina { background-color: #2D4C8D; } /* Azul Quina */
+.lotofacil { background-color: #930089; } /* Roxo Lotofácil */
+.milionaria { background-color: #00796b; } /* Azul Petróleo */
+.duplasena { background-color: #AF0C81; } /* Roxo Dupla Sena */
+.lotomania { background-color: #F89B29; } /* Laranja Lotomania */
+.timemania { background-color: #009966; } /* Verde Escuro Timemania */
+.diadesorte { background-color: #C36100; } /* Laranja Dia de Sorte */
+.supersete { background-color: #CC0000; } /* Vermelho Super Sete */
+
+.loteca {
+    background-color: #004B8D; /* Azul Loterias */
+    width: auto;
+    border-radius: 3px;
+    padding: 2px 8px;
+    font-size: 0.8em;
+}
+
+.supersete {
+    background-color: #FF0000;
+    width: auto;
+    border-radius: 3px;
+    padding: 2px 5px;
+    font-size: 0.8em;
+}
+
+.extra-info {
+    width: 100%;
+    font-size: 0.9em;
+    color: #555;
+    margin-top: 5px;
+    padding-top: 5px;
+    border-top: 1px dotted #eee;
+}
+
+/* Media Query para Telas Maiores (Ex: Tablets/Desktop) */
+@media (min-width: 600px) {
+    .container {
+        max-width: 800px;
+        margin: 30px auto;
+        padding: 30px;
+    }
+
+    h1 {
+        font-size: 2em;
+    }
+
+    .controls {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    .col {
+        flex: 1 1 45%; /* Ocupa cerca de metade da largura */
+        min-width: 250px;
+    }
+
+    #qtd-bolao-wrap {
+        display: flex;
+        flex-direction: row; /* Inputs lado a lado */
+        gap: 10px;
+        flex: 1 1 100%; /* Ocupa largura total */
+    }
+
+    #qtd-bolao-wrap label {
+        flex: 1 1 100%; /* Labels em cima */
+    }
+
+    #qtd-bolao-wrap input {
+        flex: 1 1 48%;
+    }
+
+    #btn-container {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    .btn {
+        flex: 1 1 auto;
+        min-width: 150px;
+    }
+
+    .jogo-loteria {
+        gap: 10px;
+    }
+
+    .numero {
+        width: 35px;
+        height: 35px;
+        font-size: 1em;
+    }
+}
